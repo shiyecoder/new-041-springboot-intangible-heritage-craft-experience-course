@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>运营看板 · 云染工坊</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+  .content { padding: 14px 18px; }
+  .grid-kpi { gap: 12px; margin-bottom: 12px; }
+  .kpi { height: 80px; padding: 9px 12px; }
+  .kpi .v { font-size: 21px; }
+  .charts { gap: 12px; margin-bottom: 0; }
+  /* 两行图表撑满一屏剩余高度，避免下方大片留白 */
+  .dash { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; height: calc(100vh - 190px); }
+  .dash .card { padding: 14px 16px; display: flex; flex-direction: column; }
+  .dash .bar, .dash .line { flex: 1; height: auto; min-height: 96px; }
+  .dash .donut { margin: auto; }
+  .card { padding: 14px 16px; }
+  .card-h { margin-bottom: 8px; }
+  .card-h h2 { font-size: 14px; }
+  .bar { display: flex; align-items: flex-end; gap: 9px; height: 116px; }
+  .bar div { flex: 1; background: var(--brand); border-radius: 4px 4px 0 0; position: relative; }
+  .bar div span { position: absolute; bottom: -16px; left: 0; right: 0; text-align: center; font-size: 10px; color: var(--t3); }
+  .bar div.o { background: var(--accent); }
+  .lgd { display: flex; gap: 12px; font-size: 11px; color: var(--t2); margin-top: 20px; flex-wrap: wrap; }
+  .lgd i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 4px; }
+  .rank { display: flex; flex-direction: column; gap: 7px; font-size: 12px; }
+  .rank .r { display: flex; align-items: center; gap: 8px; }
+  .rank .r b { width: 16px; height: 16px; border-radius: 4px; background: var(--brand-l); color: var(--brand-d); font-size: 10px; display: grid; place-items: center; }
+  .rank .r .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank .bar2 { width: 78px; height: 5px; border-radius: 3px; background: #EFF0EA; }
+  .rank .bar2 i { display: block; height: 5px; border-radius: 3px; background: var(--accent); }
+  .rank .v { width: 46px; text-align: right; color: var(--t2); }
+  .donut { width: 96px; height: 96px; border-radius: 50%; margin: 4px auto 0;
+    background: conic-gradient(#2C4A63 0 46%, #B4552D 46% 72%, #4B7F5A 72% 88%, #9C5A70 88% 100%); position: relative; }
+  .donut::after { content: "18 门"; position: absolute; inset: 22px; background: #fff; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+  .line { position: relative; height: 116px; }
+  .stack { display: flex; flex-direction: column; gap: 8px; }
+  .stack .s { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .stack .s .t { width: 68px; color: var(--t2); }
+  .stack .s .track { flex: 1; height: 14px; border-radius: 4px; background: #EFF0EA; overflow: hidden; }
+  .stack .s .track i { display: block; height: 14px; }
+</style></head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><div class="logo">染</div><div><b>云染工坊</b><small>工坊运营 · 课程与作品</small></div></div>
+    <nav class="nav">
+      <div class="grp">总览</div><a class="item on">▤ 运营看板</a>
+      <div class="grp">课程运营</div>
+      <a class="item">▦ 课程管理</a><a class="item">◷ 排期管理</a><a class="item">✓ 约课记录<i class="badge">6</i></a><a class="item">▣ 材料包</a><a class="item">✂ 材料消耗</a>
+      <div class="grp">作品运营</div>
+      <a class="item">✦ 作品审核<i class="badge">3</i></a><a class="item">▤ 作品订单</a><a class="item">¥ 分成结算</a>
+      <div class="grp">系统</div><a class="item">◔ 公告管理</a><a class="item">☺ 账号管理</a><a class="item">⚙ 角色管理</a><a class="item">≡ 操作日志</a>
+    </nav>
+    <div class="me"><div class="ph" style="width:32px;height:32px;border-radius:50%">运</div><div><b>周砚</b><small>工坊运营</small></div></div>
+  </aside>
+  <div class="main">
+    <header class="top"><h1>运营看板</h1><span class="crumb">/ 工坊运营工作台</span><div class="sp"></div>
+      <span class="pill">今日 6 场待开课 · 3 件待审</span><span class="muted" style="font-size:12.5px">2026-11-02 周一</span></header>
+    <div class="content">
+      <div class="grid-kpi">
+        <div class="kpi"><div class="k">本月约课</div><div class="v num">186</div><div class="d">较上月 +18%</div></div>
+        <div class="kpi o"><div class="k">核销率</div><div class="v num">92.4%</div><div class="d">172 / 186 到场</div></div>
+        <div class="kpi g"><div class="k">课程收入</div><div class="v num">3.28万</div><div class="d">材料费合计</div></div>
+        <div class="kpi p"><div class="k">作品成交</div><div class="v num">42 件</div><div class="d">成交额 1.96 万</div></div>
+        <div class="kpi b"><div class="k">待结算分成</div><div class="v num">8,624</div><div class="d">12 笔待结</div></div>
+        <div class="kpi"><div class="k">材料成本</div><div class="v num">6,410</div><div class="d">占收入 19.5%</div></div>
+      </div>
+
+      <div class="dash">
+      <div class="charts">
+        <div class="card">
+          <div class="card-h"><h2>近 6 个月约课人次</h2><div class="sp"></div><span class="muted" style="font-size:11px">人次</span></div>
+          <div class="bar"><div style="height:52%"><span>6月</span></div><div style="height:61%"><span>7月</span></div><div style="height:74%"><span>8月</span></div><div style="height:68%"><span>9月</span></div><div style="height:88%"><span>10月</span></div><div class="o" style="height:100%"><span>11月</span></div></div>
+          <div class="lgd"><span><i style="background:var(--brand)"></i>约课人次</span><span><i style="background:var(--accent)"></i>本月进行中</span></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>近 6 个月核销率</h2></div>
+          <div class="line">
+            <svg width="100%" height="116" viewBox="0 0 260 116" preserveAspectRatio="none">
+              <polyline points="6,64 56,58 106,44 156,50 206,26 250,20" fill="none" stroke="#2C4A63" stroke-width="2.2"/>
+              <polyline points="6,64 56,58 106,44 156,50 206,26 250,20" fill="none" stroke="rgba(44,74,99,.12)" stroke-width="8"/>
+              <circle cx="250" cy="20" r="3.6" fill="#B4552D"/>
+            </svg>
+          </div>
+          <div class="lgd"><span>88.1% → 92.4%</span><span>峰值 10 月 93.6%</span></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>工艺类型占比</h2></div>
+          <div class="donut"></div>
+          <div class="lgd" style="justify-content:center;gap:6px 10px">
+            <span><i style="background:#2C4A63"></i>扎染 46%</span><span><i style="background:#B4552D"></i>陶艺 26%</span>
+            <span><i style="background:#4B7F5A"></i>竹编 16%</span><span><i style="background:#9C5A70"></i>剪纸 12%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="card">
+          <div class="card-h"><h2>课程报名排行</h2><div class="sp"></div><span class="muted" style="font-size:11px">本月</span></div>
+          <div class="rank">
+            <div class="r"><b>1</b><span class="nm">草木染方巾</span><span class="bar2"><i style="width:92%"></i></span><span class="v num">46</span></div>
+            <div class="r"><b>2</b><span class="nm">手捏陶杯</span><span class="bar2"><i style="width:78%"></i></span><span class="v num">39</span></div>
+            <div class="r"><b>3</b><span class="nm">竹编茶席</span><span class="bar2"><i style="width:61%"></i></span><span class="v num">31</span></div>
+            <div class="r"><b>4</b><span class="nm">剪纸灯罩</span><span class="bar2"><i style="width:48%"></i></span><span class="v num">24</span></div>
+            <div class="r"><b>5</b><span class="nm">木刻小盘</span><span class="bar2"><i style="width:34%"></i></span><span class="v num">17</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>材料成本构成</h2><div class="sp"></div><span class="muted" style="font-size:11px">本月 6,410 元</span></div>
+          <div class="stack">
+            <div class="s"><span class="t">染料耗材</span><span class="track"><i style="width:78%;background:#2C4A63"></i></span></div>
+            <div class="s"><span class="t">陶泥釉料</span><span class="track"><i style="width:62%;background:#B4552D"></i></span></div>
+            <div class="s"><span class="t">竹材</span><span class="track"><i style="width:41%;background:#4B7F5A"></i></span></div>
+            <div class="s"><span class="t">纸与工具</span><span class="track"><i style="width:29%;background:#9C5A70"></i></span></div>
+            <div class="s"><span class="t">包装</span><span class="track"><i style="width:18%;background:#949BA0"></i></span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>作品成交与分成</h2><div class="sp"></div><span class="muted" style="font-size:11px">近 6 月</span></div>
+          <div class="bar" style="gap:12px">
+            <div style="height:44%;background:#2C4A63"><span>6月</span></div>
+            <div style="height:56%;background:#2C4A63"><span>7月</span></div>
+            <div style="height:63%;background:#2C4A63"><span>8月</span></div>
+            <div style="height:71%;background:#2C4A63"><span>9月</span></div>
+            <div style="height:86%;background:#2C4A63"><span>10月</span></div>
+            <div style="height:96%;background:#B4552D"><span>11月</span></div>
+          </div>
+          <div class="lgd"><span><i style="background:#2C4A63"></i>成交额</span><span><i style="background:#B4552D"></i>本月</span><span>作者分成 70%</span></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

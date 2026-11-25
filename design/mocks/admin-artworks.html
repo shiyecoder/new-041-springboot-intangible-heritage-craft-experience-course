@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>作品审核 · 云染工坊</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+  .rows { display: flex; flex-direction: column; gap: 12px; }
+  .rv { display: grid; grid-template-columns: 108px 1fr 210px; gap: 16px; align-items: center; background: #fff; border-radius: 14px; box-shadow: var(--sh); padding: 14px; }
+  .rv .ph { width: 108px; height: 92px; border-radius: 10px; }
+  .rv .info b { font-size: 15px; }
+  .rv .meta { font-size: 12.5px; color: var(--t2); margin-top: 3px; }
+  .rv .price { text-align: right; }
+  .rv .price .p { font-size: 17px; font-weight: 600; color: var(--accent); }
+  .rv .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+</style></head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><div class="logo">染</div><div><b>云染工坊</b><small>工坊运营 · 课程与作品</small></div></div>
+    <nav class="nav">
+      <div class="grp">总览</div><a class="item">▤ 运营看板</a>
+      <div class="grp">课程运营</div><a class="item">▦ 课程管理</a><a class="item">◷ 排期管理</a><a class="item">✓ 约课记录<i class="badge">6</i></a><a class="item">▣ 材料包</a><a class="item">✂ 材料消耗</a>
+      <div class="grp">作品运营</div><a class="item on">✦ 作品审核<i class="badge">3</i></a><a class="item">▤ 作品订单</a><a class="item">¥ 分成结算</a>
+      <div class="grp">系统</div><a class="item">◔ 公告管理</a><a class="item">☺ 账号管理</a><a class="item">⚙ 角色管理</a><a class="item">≡ 操作日志</a>
+    </nav>
+    <div class="me"><div class="ph" style="width:32px;height:32px;border-radius:50%">运</div><div><b>周砚</b><small>工坊运营</small></div></div>
+  </aside>
+  <div class="main">
+    <header class="top"><h1>作品审核</h1><span class="crumb">/ 作品运营</span><div class="sp"></div>
+      <span class="pill">3 件待审核寄售</span><span class="muted" style="font-size:12.5px">2026-11-02 周一</span></header>
+    <div class="content">
+      <div class="filters">
+        <span class="chip on">待审核 3</span><span class="chip">已通过 12</span><span class="chip">已驳回 2</span><span class="chip">全部作品 342</span>
+        <div class="sp" style="flex:1"></div>
+        <div class="input ph" style="width:220px">作品名 / 作者</div>
+        <div class="select">工艺：全部</div>
+      </div>
+      <div class="rows">
+        <div class="rv">
+          <div class="ph">蓝染方巾 · 云纹</div>
+          <div class="info"><b>第一块蓝染</b><span class="tag warn" style="margin-left:8px">待审核</span>
+            <div class="meta">作者 林晚 · 扎染 · 用时 120 分钟 · 来源约课 BK20261028005</div>
+            <div class="meta">作者定价 ¥260.00 · 提交 2026-10-30 21:12 · ♥ 86</div>
+          </div>
+          <div><div class="price"><div class="muted" style="font-size:11.5px">建议上架价</div><div class="p">¥280.00</div></div>
+            <div class="acts"><button class="btn">驳回</button><button class="btn accent">通过并上架</button></div></div>
+        </div>
+        <div class="rv">
+          <div class="ph t3">竹编小篮</div>
+          <div class="info"><b>竹丝小篮</b><span class="tag warn" style="margin-left:8px">待审核</span>
+            <div class="meta">作者 陈默 · 竹编 · 用时 150 分钟 · 来源约课 BK20261029011</div>
+            <div class="meta">作者定价 ¥420.00 · 提交 2026-10-31 18:40 · ♥ 52</div>
+          </div>
+          <div><div class="price"><div class="muted" style="font-size:11.5px">建议上架价</div><div class="p">¥420.00</div></div>
+            <div class="acts"><button class="btn">驳回</button><button class="btn accent">通过并上架</button></div></div>
+        </div>
+        <div class="rv">
+          <div class="ph t5">剪纸灯罩</div>
+          <div class="info"><b>窗花灯罩</b><span class="tag warn" style="margin-left:8px">待审核</span>
+            <div class="meta">作者 苏禾 · 剪纸 · 用时 90 分钟 · 来源约课 BK20261031012</div>
+            <div class="meta">作者定价 ¥180.00 · 提交 2026-11-01 09:26 · ♥ 47</div>
+          </div>
+          <div><div class="price"><div class="muted" style="font-size:11.5px">建议上架价</div><div class="p">¥200.00</div></div>
+            <div class="acts"><button class="btn">驳回</button><button class="btn accent">通过并上架</button></div></div>
+        </div>
+        <div class="rv" style="opacity:.72">
+          <div class="ph t2">粗陶茶碗</div>
+          <div class="info"><b>歪歪扭扭的茶碗</b><span class="tag ok" style="margin-left:8px">已通过 · 在售</span>
+            <div class="meta">作者 周野 · 陶艺 · 用时 150 分钟 · 审核人 周砚</div>
+            <div class="meta">上架价 ¥160.00 · 作者分成 70% = ¥112.00 · 上架 2026-10-28</div>
+          </div>
+          <div><div class="price"><div class="muted" style="font-size:11.5px">累计成交</div><div class="p">¥0.00</div></div>
+            <div class="acts"><button class="btn">下架</button><button class="btn">改价</button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,196 @@
+<template>
+  <div class="card">
+    <div class="card-h">
+      <h2>排期管理</h2>
+      <span class="muted">共 {{ total }} 个场次 · 满员与过期由系统自动置态</span>
+      <div class="sp"></div>
+      <el-button type="primary" @click="openAdd">
+        <el-icon><Plus /></el-icon>新增场次
+      </el-button>
+    </div>
+
+    <div class="filters">
+      <el-select v-model="q.courseId" placeholder="全部课程" clearable filterable @change="reload">
+        <el-option v-for="c in courses" :key="c.id" :label="c.name" :value="c.id" />
+      </el-select>
+      <el-select v-model="q.status" placeholder="全部状态" clearable @change="reload">
+        <el-option label="可约" :value="0" />
+        <el-option label="已满" :value="1" />
+        <el-option label="已结束" :value="2" />
+      </el-select>
+      <el-date-picker v-model="q.month" type="month" placeholder="按月份筛选" value-format="YYYY-MM"
+                      @change="reload" />
+      <el-button type="primary" @click="reload">查询</el-button>
+      <el-button @click="resetQ">重置</el-button>
+    </div>
+
+    <el-table :data="rows" v-loading="loading" row-key="id">
+      <el-table-column label="上课时间" min-width="230">
+        <template #default="{ row }">
+          <b class="mono">{{ $fmt(row.startTime) }}</b>
+          <span class="muted"> → {{ $fmtTime(row.endTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column prop="courseName" label="课程" min-width="190" />
+      <el-table-column label="工艺" width="92">
+        <template #default="{ row }">
+          <span class="chip">{{ row.craftType || '—' }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="报名 / 容量" width="132">
+        <template #default="{ row }">
+          <span class="mono">{{ row.booked }} / {{ row.capacity }}</span>
+          <el-progress :percentage="pct(row)" :stroke-width="5" :show-text="false"
+                       :color="row.remain === 0 ? 'var(--danger)' : 'var(--brand)'" style="margin-top: 4px" />
+        </template>
+      </el-table-column>
+      <el-table-column label="剩余名额" width="98">
+        <template #default="{ row }">
+          <b :style="{ color: row.remain === 0 ? 'var(--danger)' : 'var(--ok)' }">{{ row.remain }}</b>
+        </template>
+      </el-table-column>
+      <el-table-column label="状态" width="90">
+        <template #default="{ row }">
+          <el-tag size="small" effect="light" :type="slotTag(row.status)">{{ slotText(row.status) }}</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column prop="remark" label="备注" min-width="140">
+        <template #default="{ row }">{{ row.remark || '—' }}</template>
+      </el-table-column>
+      <el-table-column label="操作" width="184" fixed="right">
+        <template #default="{ row }">
+          <div class="ops">
+            <el-button link type="primary" @click="openEdit(row)">调整</el-button>
+            <el-button link type="warning" @click="recompute(row)">重算</el-button>
+            <el-button link type="danger" :disabled="row.booked > 0" @click="remove(row)">删除</el-button>
+          </div>
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <div class="pager">
+      <span class="muted">第 {{ q.page }} / {{ pages }} 页</span>
+      <el-pagination v-model:current-page="q.page" v-model:page-size="q.size" :page-sizes="[10, 20, 50]"
+                     :total="total" layout="sizes, prev, pager, next, jumper" @change="load" />
+    </div>
+
+    <el-dialog v-model="dlg" :title="form.id ? '调整场次' : '新增场次'" width="560px" destroy-on-close>
+      <el-form :model="form" label-width="90px">
+        <el-form-item label="课程" required>
+          <el-select v-model="form.courseId" placeholder="请选择课程" filterable style="width: 100%">
+            <el-option v-for="c in courses" :key="c.id" :label="`${c.name}（${c.craftType}）`" :value="c.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="开始时间" required>
+          <el-date-picker v-model="form.startTime" type="datetime" placeholder="选择开始时间"
+                          value-format="YYYY-MM-DD HH:mm:ss" style="width: 100%" />
+        </el-form-item>
+        <el-form-item label="结束时间" required>
+          <el-date-picker v-model="form.endTime" type="datetime" placeholder="选择结束时间"
+                          value-format="YYYY-MM-DD HH:mm:ss" style="width: 100%" />
+        </el-form-item>
+        <el-form-item label="备注">
+          <el-input v-model="form.remark" maxlength="60" placeholder="如：提前 10 分钟集合" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="dlg = false">取消</el-button>
+        <el-button type="primary" :loading="saving" @click="submit">保存</el-button>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup>
+import { onMounted, reactive, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { courseApi, slotApi } from '@/api'
+
+const rows = ref([])
+const courses = ref([])
+const total = ref(0)
+const pages = ref(1)
+const loading = ref(false)
+const saving = ref(false)
+const dlg = ref(false)
+
+const q = reactive({ page: 1, size: 10, courseId: null, status: null, month: '' })
+const form = reactive({ id: null, courseId: null, startTime: '', endTime: '', remark: '' })
+
+function slotText(s) { return { 0: '可约', 1: '已满', 2: '已结束' }[s] || '—' }
+function slotTag(s) { return { 0: 'success', 1: 'warning', 2: 'info' }[s] || 'info' }
+function pct(row) {
+  if (!row.capacity) return 0
+  return Math.min(100, Math.round((row.booked / row.capacity) * 100))
+}
+
+async function load() {
+  loading.value = true
+  try {
+    const d = await slotApi.page({
+      page: q.page, size: q.size,
+      courseId: q.courseId ?? undefined,
+      status: q.status ?? undefined,
+      month: q.month || undefined
+    })
+    rows.value = d.records || []
+    total.value = d.total || 0
+    pages.value = d.pages || 1
+  } finally {
+    loading.value = false
+  }
+}
+
+function reload() { q.page = 1; load() }
+function resetQ() { q.courseId = null; q.status = null; q.month = ''; reload() }
+
+function openAdd() {
+  Object.assign(form, { id: null, courseId: q.courseId || null, startTime: '', endTime: '', remark: '' })
+  dlg.value = true
+}
+
+function openEdit(row) {
+  Object.assign(form, {
+    id: row.id, courseId: row.courseId, startTime: row.startTime,
+    endTime: row.endTime, remark: row.remark || ''
+  })
+  dlg.value = true
+}
+
+async function submit() {
+  if (!form.courseId) return ElMessage.warning('请选择课程')
+  if (!form.startTime || !form.endTime) return ElMessage.warning('请选择起止时间')
+  saving.value = true
+  try {
+    if (form.id) await slotApi.update(form.id, { ...form })
+    else await slotApi.add({ ...form })
+    ElMessage.success('已保存')
+    dlg.value = false
+    load()
+  } finally {
+    saving.value = false
+  }
+}
+
+async function recompute(row) {
+  await slotApi.recompute(row.id)
+  ElMessage.success('状态已按当前报名数重算')
+  load()
+}
+
+async function remove(row) {
+  await ElMessageBox.confirm(
+    `确认删除 ${row.startTime} 的「${row.courseName}」场次？已有报名的场次不能删除。`,
+    '删除场次', { type: 'warning', confirmButtonText: '确认删除', cancelButtonText: '再想想' })
+  await slotApi.remove(row.id)
+  ElMessage.success('已删除')
+  load()
+}
+
+onMounted(async () => {
+  load()
+  try {
+    courses.value = (await courseApi.list({})) || []
+  } catch (e) { /* 课程下拉失败不影响排期列表 */ }
+})
+</script>

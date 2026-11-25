@@ -1,0 +1,60 @@
+server:
+  port: 8082
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: craft-studio
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/new_041?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 210MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+app:
+  upload-dir: ./uploads
+  # 工坊名称，前台展示与页脚用
+  studio-name: 云染非遗工坊
+  # 作品售出分成比例：作者 70%，工坊 30%（需求文档 3.3 / 3.4 第 2 条）
+  author-share-rate: 0.70
+  # 爽约限制阈值：30 天内爽约 2 次则限制约课 30 天（需求文档 3.4 第 3 条）
+  no-show-limit: 2
+  no-show-window-days: 30
+  # 开课前可自助全额退订的小时数
+  free-cancel-hours: 24
+  jwt:
+    secret: craft-studio-new-041-jwt-secret-key-please-change-in-production-2026
+    expire-seconds: 86400
+
+logging:
+  level:
+    root: INFO
+    com.craft.studio: INFO
+  file:
+    name: logs/app.log

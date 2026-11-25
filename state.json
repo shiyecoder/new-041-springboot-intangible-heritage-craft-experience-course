@@ -1,0 +1,18 @@
+{
+  "no": "041",
+  "lane": 3,
+  "name": "基于SpringBoot+Vue的非遗手工艺体验课程与作品展销系统",
+  "stages": {
+    "design": "done",
+    "build": "done",
+    "verify": "done",
+    "record": "done"
+  },
+  "deliverables": {
+    "tables": 17,
+    "pages": 31,
+    "shots": 37,
+    "demo": "demo/demo.mp4 1920x1080 30fps 3m32s"
+  },
+  "updated": "2026-11-02 05:26:00"
+}
